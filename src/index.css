@@ -25,11 +25,29 @@
   --shadow: 0 18px 48px rgba(36, 88, 218, 0.08);
 }
 
+/* Dark mode variables */
+.dark {
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-light: #1e3a8a;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-muted: #334155;
+  --border: #334155;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #64748b;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
 body {
   min-height: 100vh;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: #7c7f90;
+  background: var(--bg);
   color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
@@ -62,6 +80,10 @@ input {
   border-radius: 999px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
@@ -76,6 +98,7 @@ input {
   min-height: 100vh;
   display: flex;
   background: var(--surface);
+  transition: background-color 0.3s ease;
 }
 
 .app-main {
@@ -85,18 +108,23 @@ input {
   display: flex;
   flex-direction: column;
   background: var(--surface);
+  transition: background-color 0.3s ease;
 }
 
 .page-scroll {
   flex: 1;
   overflow-y: auto;
   background: var(--surface);
+  transition: background-color 0.3s ease;
 }
 
 .page-scroll--navigator {
   background: #fafcff;
 }
 
+.dark .page-scroll--navigator {
+  background: #111827;
+}
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -107,6 +135,12 @@ input {
   display: flex;
   flex-direction: column;
   gap: 26px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .sidebar {
+  background: rgba(15, 23, 42, 0.96);
+  border-right-color: #334155;
 }
 
 .sidebar__brand {
@@ -160,7 +194,7 @@ input {
   border-radius: 12px;
   color: var(--text-2);
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .sidebar__link:hover,
@@ -169,11 +203,23 @@ input {
   color: var(--primary);
 }
 
+.dark .sidebar__link:hover,
+.dark .sidebar__logout:hover {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text);
+}
+
 .sidebar__link.is-active {
   background: #fff;
   color: var(--primary);
   font-weight: 700;
   box-shadow: var(--shadow);
+}
+
+.dark .sidebar__link.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  color: #dbeafe;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
 }
 
 .sidebar__active-bar {
@@ -199,6 +245,12 @@ input {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: #f8fafc;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .role-switch {
+  background: #1e293b;
+  border-color: #334155;
 }
 
 .role-switch__button {
@@ -208,12 +260,23 @@ input {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark .role-switch__button {
+  color: var(--text-2);
 }
 
 .role-switch__button.is-active {
   background: var(--surface);
   color: var(--primary);
   box-shadow: 0 8px 18px rgba(36, 88, 218, 0.1);
+}
+
+.dark .role-switch__button.is-active {
+  background: rgba(56, 189, 248, 0.15);
+  color: #dbeafe;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .topbar {
@@ -228,6 +291,12 @@ input {
   padding: 18px 28px 14px;
   border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.96);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .topbar {
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom-color: #334155;
 }
 
 .topbar__search {
@@ -238,11 +307,21 @@ input {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: #f8fafc;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .topbar__search {
+  background: #0f172a;
+  border-color: #334155;
 }
 
 .topbar__input {
   width: 100%;
   padding: 10px 0;
+  color: var(--text);
+}
+
+.dark .topbar__input {
   color: var(--text);
 }
 
@@ -275,6 +354,13 @@ input {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .icon-button,
+.dark .page-button {
+  background: #1f2937;
+  border-color: #334155;
 }
 
 .plain-icon-button {
@@ -296,6 +382,10 @@ input {
   font-weight: 700;
   display: grid;
   place-items: center;
+}
+
+.dark .topbar__avatar {
+  background: linear-gradient(135deg, #1f2937, #0f172a);
 }
 
 .page {

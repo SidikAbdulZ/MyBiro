@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import RiwayatKasus from './pages/RiwayatKasus';
 import ProfilJadwal from './pages/ProfilJadwal';
 import RuangKonsultasi from './pages/RuangKonsultasi';
+import { ThemeProvider } from './contexts/ThemeContext';
 import './index.css';
 
 export default function App() {
@@ -92,14 +93,16 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
-      <Sidebar active={page} onNav={setPage} role={role} onRoleChange={handleRoleChange} />
-      <div className="app-main">
-        <TopBar {...pageMeta[role][page]} role={role} />
-        <main className={`page-scroll ${role === 'customer' && page === 'navigator' ? 'page-scroll--navigator' : ''}`}>
-          {renderPage()}
-        </main>
+    <ThemeProvider>
+      <div className="app-shell">
+        <Sidebar active={page} onNav={setPage} role={role} onRoleChange={handleRoleChange} />
+        <div className="app-main">
+          <TopBar {...pageMeta[role][page]} role={role} />
+          <main className={`page-scroll ${role === 'customer' && page === 'navigator' ? 'page-scroll--navigator' : ''}`}>
+            {renderPage()}
+          </main>
+        </div>
       </div>
-    </div>
+    </ThemeProvider>
   );
 }
