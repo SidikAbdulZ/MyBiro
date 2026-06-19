@@ -1,5 +1,5 @@
 import { Bell, MessageSquare, Moon, Sun, Search } from 'lucide-react';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../contexts/useTheme';
 
 export default function TopBar({ searchPlaceholder, actionLabel, role }) {
   const { isDark, toggleTheme } = useTheme();

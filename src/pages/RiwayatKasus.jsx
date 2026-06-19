@@ -2,6 +2,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  FileText,
   Filter,
   Search,
   SlidersHorizontal,
@@ -9,19 +10,16 @@ import {
 } from 'lucide-react';
 
 const cases = [
-  { id: 'KS-001', client: 'Bambang Wijaya', clientId: 'BCK-2021-001', type: 'Sengketa Tanah (Perdata)', status: 'AKTIF', date: '14 Okt 2023' },
-  { id: 'KS-002', client: 'Siti Rahmawati', clientId: 'ALK-47, Mbps Wyt', type: 'Alkohol 47, Mbps Wyt', status: 'KANAL', date: '28 Sep 2023' },
-  { id: 'KS-003', client: 'Kupersai Septiana', clientId: 'KPS-2023-112', type: 'Audit Internal', status: 'DIMONITOR', date: '19 Sep 2023' },
-  { id: 'KS-004', client: 'Indira Lukoni', clientId: 'IDL-2023-089', type: 'Administrasi Bisnis Bali', status: 'SELESAI', date: '02 Sep 2023' },
-  { id: 'KS-005', client: 'Reza Firmansyah', clientId: 'RZF-2023-044', type: 'Hukum Ketenagakerjaan', status: 'AKTIF', date: '15 Agu 2023' },
-  { id: 'KS-006', client: 'Dewi Kusuma', clientId: 'DKS-2023-033', type: 'Kontrak Bisnis', status: 'SELESAI', date: '01 Agu 2023' },
+  { id: 'CS-2023-0081', client: 'Bambang Wijaya', type: 'Sengketa Tanah (Perdata)', status: 'BERHASIL', date: '14 Okt 2023' },
+  { id: 'CS-2023-0094', client: 'Siti Rahmawati', type: 'Akuisisi PT. Maju Jaya', status: 'GAGAL', date: '28 Sep 2023' },
+  { id: 'CS-2023-0102', client: 'Koperasi Sejahtera', type: 'Audit Internal', status: 'DIBATALKAN', date: '15 Sep 2023' },
+  { id: 'CS-2023-0115', client: 'Indira Laksmi', type: 'Pencemaran Nama Baik', status: 'BERHASIL', date: '02 Sep 2023' },
 ];
 
 const statusColors = {
-  AKTIF: { bg: '#ECFDF5', color: '#059669' },
-  KANAL: { bg: '#FEF2F2', color: '#DC2626' },
-  DIMONITOR: { bg: '#FFF7ED', color: '#EA580C' },
-  SELESAI: { bg: '#EEF3FF', color: '#1A56E8' },
+  BERHASIL: { bg: '#ECFDF5', color: '#059669' },
+  GAGAL: { bg: '#FEF2F2', color: '#DC2626' },
+  DIBATALKAN: { bg: '#F1F5F9', color: '#64748B' },
 };
 
 const filters = ['Semua Tarif', 'Spesialis Sengketa Medis', 'Rating 4+', 'Tersedia Sekarang', 'Wilayah Jakarta'];
@@ -35,7 +33,7 @@ const lawyers = [
   { name: 'Adv. Denny Pratama, S.H.', field: 'HAK KEKAYAAN INTELEKTUAL', rating: '4.9', cases: '92 Kasus', price: 'Rp 750k/jam' },
 ];
 
-function LawyerRiwayatKasus() {
+function LawyerRiwayatKasus({ onNavigate }) {
   return (
     <div className="page">
       <div className="page-title animate-in">
@@ -96,13 +94,13 @@ function LawyerRiwayatKasus() {
             </div>
             <div className="case-muted">{c.date}</div>
             <div>
-              <button className="ghost-button small">Lihat Detail</button>
+              <button className="ghost-button small" onClick={() => onNavigate('laporan')}>Lihat Detail</button>
             </div>
           </div>
         ))}
 
         <div className="table-footer">
-          <span>Menampilkan 1-6 dari 142 Kasus</span>
+          <span>Menampilkan 1-4 dari 142 Kasus</span>
           <div className="pagination">
             {[<ChevronLeft size={14} />, '1', '2', '3', <ChevronRight size={14} />].map((p, i) => (
               <button key={i} className={`page-button ${i === 1 ? 'is-active' : ''}`}>
@@ -122,13 +120,37 @@ function LawyerRiwayatKasus() {
           Unduh Dokumen .PDF
         </button>
       </section>
+
+      <section className="panel case-activity-panel animate-in-4">
+        <div className="panel__header">
+          <h3>Aktivitas Terakhir</h3>
+          <button className="text-link">Lihat Semua</button>
+        </div>
+        <div className="activity-list">
+          {[
+            'Arsip Kasus #CS-2023-0115 selesai',
+            'Update status klien Indira Laksmi',
+            'Laporan bulanan September dibuat',
+          ].map((item, index) => (
+            <div key={item} className="activity-row">
+              <div className={`activity-row__icon ${index === 0 ? 'is-blue' : index === 1 ? 'is-green' : 'is-indigo'}`}>
+                <FileText size={15} />
+              </div>
+              <div className="activity-row__content">
+                <div>{item}</div>
+                <p>{index === 0 ? '2 jam yang lalu' : index === 1 ? 'Kemarin, 14:20' : '01 Okt 2023'}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
 
-export default function RiwayatKasus({ role }) {
+export default function RiwayatKasus({ role, onNavigate }) {
   if (role === 'lawyer') {
-    return <LawyerRiwayatKasus />;
+    return <LawyerRiwayatKasus onNavigate={onNavigate} />;
   }
 
   return (
@@ -179,7 +201,7 @@ export default function RiwayatKasus({ role }) {
                 <span>KONSULTASI MULAI</span>
                 <strong>{lawyer.price}</strong>
               </div>
-              <button className="lawyer-card__button">Lihat Profil</button>
+              <button className="lawyer-card__button" onClick={() => onNavigate('booking')}>Lihat Profil</button>
             </div>
           </article>
         ))}
