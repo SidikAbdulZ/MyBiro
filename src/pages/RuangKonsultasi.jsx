@@ -1,6 +1,21 @@
-import { Bot, FileText, Paperclip, Send, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  CheckCheck,
+  Clock3,
+  FileText,
+  LockKeyhole,
+  MoreVertical,
+  Paperclip,
+  Phone,
+  Search,
+  Send,
+  ShieldCheck,
+  Video,
+  XCircle,
+} from 'lucide-react';
 import { useState } from 'react';
-import { CheckCheck, MoreVertical, Phone, Search, Video } from 'lucide-react';
 
 const contacts = [
   { id: 1, name: 'Siti Rahmawati', preview: 'Selamat pagi Bu, saya mau...', time: '09:30', unread: 2, initials: 'SR', color: '#1A56E8' },
@@ -18,11 +33,18 @@ const messages = [
 ];
 
 const infoItems = [
-  { label: 'Nomor Kasus', value: 'KS-002' },
-  { label: 'Status', value: 'Aktif' },
-  { label: 'Tanggal Mulai', value: '28 Sep 2023' },
-  { label: 'Tipe Kasus', value: 'Hukum Ketenagakerjaan' },
+  { label: 'Tipe Kasus', value: 'Malpraktik / BPJS' },
+  { label: 'Instansi Terkait', value: 'RS Medika Utama' },
+  { label: 'Asuransi', value: 'BPJS Kesehatan' },
 ];
+
+const timelineSteps = [
+  { step: 'Konsultasi Dibuka', caption: 'Today, 14:00', done: true },
+  { step: 'Verifikasi Dokumen', caption: 'Ongoing', done: true },
+  { step: 'Draft Somasi', caption: 'Pending', done: false },
+];
+
+const quickActions = ['Kirim Somasi', 'Jelaskan Pasal 44', 'Minta Scan KTP', 'Insert Template'];
 
 const checklistReasons = [
   'Kelengkapan Administrasi: Dokumen rujukan atau surat peserta (SEP) yang belum divalidasi oleh sistem.',
@@ -62,6 +84,11 @@ function LawyerRuangKonsultasi() {
             <Search size={13} color="var(--text-3)" />
             <input placeholder="Cari klien atau nomor kasus..." />
           </div>
+          <div className="chat-status-grid">
+            <div><span>Active</span><strong>12</strong></div>
+            <div className="is-urgent"><span>Urgent</span><strong>3</strong></div>
+            <div><span>Waiting</span><strong>5</strong></div>
+          </div>
         </div>
 
         <div className="chat-contact-list">
@@ -78,6 +105,12 @@ function LawyerRuangKonsultasi() {
                   <small>{c.time}</small>
                 </div>
                 <p>{c.preview}</p>
+                {c.id === 1 ? (
+                  <div className="chat-contact__tags">
+                    <span>BPJS</span>
+                    <span>Rawat Inap</span>
+                  </div>
+                ) : null}
               </div>
               {c.unread > 0 ? <div className="chat-contact__badge">{c.unread}</div> : null}
             </div>
@@ -91,9 +124,11 @@ function LawyerRuangKonsultasi() {
             <div className="chat-room__avatar">SR</div>
             <div>
               <strong>Siti Rahmawati</strong>
-              <span>Aktif 12m lalu</span>
+              <span>Status: Sedang Berlangsung</span>
             </div>
           </div>
+          <span className="payment-chip">Lunas via Midtrans</span>
+          <span className="timer-chip"><Clock3 size={14} /> 25:00</span>
           <div className="chat-room__actions">
             {[Phone, Video, MoreVertical].map((Icon, i) => (
               <button key={i} className="icon-button">
@@ -104,6 +139,10 @@ function LawyerRuangKonsultasi() {
         </div>
 
         <div className="chat-room__messages">
+          <div className="encryption-pill">
+            <LockKeyhole size={13} />
+            Percakapan terenkripsi end-to-end
+          </div>
           {msgs.map((m, i) => (
             <div key={i} className={`message-row ${m.from === 'me' ? 'is-me' : ''}`}>
               <div className={`message-bubble ${m.from === 'me' ? 'is-me' : ''}`}>
@@ -114,6 +153,19 @@ function LawyerRuangKonsultasi() {
                 </div>
               </div>
             </div>
+          ))}
+          <div className="message-row">
+            <div className="attachment-bubble">
+              <div className="attachment-preview" />
+              <span>Ini suratnya Pak.</span>
+              <small>14:07</small>
+            </div>
+          </div>
+        </div>
+
+        <div className="chat-room__quick-actions">
+          {quickActions.map((item) => (
+            <button key={item}>{item}</button>
           ))}
         </div>
 
@@ -143,11 +195,28 @@ function LawyerRuangKonsultasi() {
               <strong>{item.value}</strong>
             </div>
           ))}
+          <div className="case-info-card case-info-card--issue">
+            <div>Isu Utama</div>
+            <strong>Penolakan klaim biaya perawatan intensif karena indikasi medis dianggap tidak terpenuhi oleh pihak RS.</strong>
+          </div>
         </div>
 
         <div className="case-panel__section">
-          <div className="case-panel__title">Dokumen Terkait</div>
-          {['Kontrak Kerja.pdf', 'Surat Kuasa.pdf', 'Bukti Transfer.jpg'].map((doc) => (
+          <div className="case-panel__title">Timeline Progres</div>
+          {timelineSteps.map((s) => (
+            <div key={s.step} className="timeline-row">
+              <div className={`timeline-dot ${s.done ? 'is-done' : ''}`}>{s.done ? '✓' : ''}</div>
+              <div>
+                <strong>{s.step}</strong>
+                <span>{s.caption}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="case-panel__section">
+          <div className="case-panel__title">Dokumen Terstruktur <span>3 Files</span></div>
+          {['Surat_Eligibilitas_Peserta.pdf', 'Resume_Medis.pdf', 'KTP_Pasien.jpg'].map((doc) => (
             <div key={doc} className="document-row">
               <FileText size={14} color="var(--primary)" />
               <span>{doc}</span>
@@ -156,25 +225,24 @@ function LawyerRuangKonsultasi() {
         </div>
 
         <div className="case-panel__section">
-          <div className="case-panel__title">Timeline Progres</div>
-          {[
-            { step: 'Konsultasi Awal', done: true },
-            { step: 'Penyerahan Dokumen', done: true },
-            { step: 'Proses Mediasi', done: false },
-            { step: 'Keputusan Final', done: false },
-          ].map((s) => (
-            <div key={s.step} className="timeline-row">
-              <div className={`timeline-dot ${s.done ? 'is-done' : ''}`}>{s.done ? '✓' : ''}</div>
-              <span>{s.step}</span>
-            </div>
-          ))}
+          <div className="case-panel__title">Validasi Dokumen Terpilih</div>
+          <textarea className="revision-note" placeholder="Catatan revisi..." />
+          <div className="validation-actions">
+            <button className="validate-button"><CheckCircle2 size={13} /> Valid</button>
+            <button className="revise-button"><XCircle size={13} /> Perlu Revisi</button>
+          </div>
+          <div className="appeal-card">
+            <strong>Langkah selanjutnya: Ajukan Banding</strong>
+            <p>Berdasarkan dokumen SEP, indikasi medis pasien masuk dalam cakupan Permenkes No. 28 Tahun 2014.</p>
+            <button>Ajukan Banding Sekarang</button>
+          </div>
         </div>
       </aside>
     </div>
   );
 }
 
-export default function RuangKonsultasi({ historyMode = false, role }) {
+export default function RuangKonsultasi({ historyMode = false, role, onNavigate }) {
   if (role === 'lawyer') {
     return <LawyerRuangKonsultasi />;
   }
@@ -182,28 +250,55 @@ export default function RuangKonsultasi({ historyMode = false, role }) {
   if (historyMode) {
     return (
       <div className="page history-page">
-        <section className="panel history-page__panel animate-in">
-          <div className="panel__header">
-            <h3>Riwayat Kasus</h3>
-            <button className="text-link">Lihat Semua</button>
+        <section className="history-hero animate-in">
+          <div>
+            <span className="eyebrow">Archive Management</span>
+            <h1>Riwayat Kasus</h1>
+            <p>Kelola dan tinjau semua aktivitas hukum Anda dalam satu tampilan terstruktur dan aman.</p>
           </div>
-          <div className="history-list">
-            {historyItems.map((item) => (
-              <article key={item.title} className="history-row history-row--static">
+          <div className="history-hero__stats">
+            <div><span>Total Aktif</span><strong>12</strong></div>
+            <div><span>Penyelesaian</span><strong>84%</strong></div>
+            <div><span>Minggu Ini</span><strong>+3</strong></div>
+          </div>
+        </section>
+
+        <section className="history-filter-row animate-in-2">
+          {['Semua Kasus', 'Baru Saja', 'Tersimpan'].map((item, index) => (
+            <button key={item} className={`filter-pill ${index === 0 ? 'is-active' : ''}`}>{item}</button>
+          ))}
+          <button className="text-link" onClick={() => onNavigate('report')}>
+            Lihat Semua <ArrowRight size={13} />
+          </button>
+        </section>
+
+        <section className="history-card-grid animate-in-3">
+          {historyItems.map((item, index) => (
+            <article key={item.title} className="history-case-card">
+              <div className="history-case-card__top">
                 <div className="history-row__icon">
                   <FileText size={15} />
                 </div>
-                <div className="history-row__copy">
-                  <strong>{item.title}</strong>
-                  <span>{item.time}</span>
-                </div>
-                <div className={`history-row__status history-row__status--${item.state.toLowerCase()}`}>
+                <span className={`history-row__status history-row__status--${item.state.toLowerCase()}`}>
                   {item.state}
-                </div>
-              </article>
-            ))}
-          </div>
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.time}</p>
+              <div className="history-case-card__footer">
+                <span>{index === 0 ? '+2 pihak' : index === 1 ? '4 Dokumen' : 'Disimpan pada 10 Sep 2023'}</span>
+                <button onClick={() => onNavigate('report')}>
+                  {index === 1 ? 'Lihat Arsip' : 'Buka Detail'}
+                  <ArrowRight size={12} />
+                </button>
+              </div>
+            </article>
+          ))}
         </section>
+
+        <button className="floating-chat-button">
+          <Bot size={19} />
+        </button>
       </div>
     );
   }
@@ -252,6 +347,11 @@ export default function RuangKonsultasi({ historyMode = false, role }) {
           Kirim <Send size={14} />
         </button>
       </section>
+
+      <div className="navigator-status-badge">
+        <span />
+        Active regulations loaded: 4,892
+      </div>
     </div>
   );
 }

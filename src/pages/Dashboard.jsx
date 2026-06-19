@@ -30,8 +30,8 @@ const activities = [
 ];
 
 const quickLinks = [
-  { title: 'Ruang Konsultasi', caption: 'Buka sesi aktif dengan klien', icon: Scale, primary: true },
-  { title: 'Lihat Kasus Terbaru', caption: 'Tinjau dokumen masuk hari ini', icon: CalendarRange },
+  { title: 'Ruang Konsultasi', caption: 'Buka sesi aktif dengan klien', icon: Scale, primary: true, target: 'konsultasi' },
+  { title: 'Lihat Kasus Terbaru', caption: 'Tinjau dokumen masuk hari ini', icon: CalendarRange, target: 'kasus' },
 ];
 
 const accentMap = {
@@ -105,7 +105,7 @@ function StatCard({ label, value, icon: Icon, accent, delay }) {
   );
 }
 
-function LawyerDashboard() {
+function LawyerDashboard({ onNavigate }) {
   return (
     <div className="page dashboard-page">
       <div className="metrics-grid">
@@ -136,7 +136,11 @@ function LawyerDashboard() {
           </div>
           <div className="quick-link-grid">
             {quickLinks.map((link) => (
-              <button key={link.title} className={`quick-link ${link.primary ? 'quick-link--primary' : ''}`}>
+              <button
+                key={link.title}
+                className={`quick-link ${link.primary ? 'quick-link--primary' : ''}`}
+                onClick={() => onNavigate(link.target)}
+              >
                 <link.icon size={16} />
                 <div>
                   <strong>{link.title}</strong>
@@ -193,7 +197,7 @@ function LawyerDashboard() {
         <div>
           <strong>Sertifikasi Pro-Bono</strong>
           <p>Anda telah mencapai tingkat kontribusi layanan publik bulan ini.</p>
-          <button className="banner-button">Unduh Sertifikat</button>
+          <button className="banner-button" onClick={() => onNavigate('laporan')}>Lihat Laporan</button>
         </div>
         <div className="banner-visual">
           <BarChart3 size={58} />
@@ -205,15 +209,15 @@ function LawyerDashboard() {
 
 export default function Dashboard({ onNavigate, role }) {
   if (role === 'lawyer') {
-    return <LawyerDashboard />;
+    return <LawyerDashboard onNavigate={onNavigate} />;
   }
 
   return (
     <div className="page customer-dashboard">
       <section className="welcome-section animate-in">
         <div>
-          <div className="welcome-section__eyebrow">WELCOME BACK, ALEXANDER</div>
-          <h1>How can MyBiro assist your legal journey today?</h1>
+          <div className="welcome-section__eyebrow">CUSTOMER SECTION</div>
+          <h1>Mulai dari AI, lengkapi dokumen, lalu booking konsultan tepercaya.</h1>
         </div>
         <button className="underline-tab">Dashboard</button>
       </section>

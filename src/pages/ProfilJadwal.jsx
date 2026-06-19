@@ -1,6 +1,5 @@
-import { Check, CircleAlert, Eye, Upload } from 'lucide-react';
+import { Camera, Check, ChevronDown, CircleAlert, Edit2, Eye, Save, Star, Upload } from 'lucide-react';
 import { useState } from 'react';
-import { Camera, Edit2, Save, Star } from 'lucide-react';
 
 const schedule = [
   { day: 'Senin', active: true },
@@ -17,10 +16,8 @@ const claimTypes = ['Klaim BPJS Kesehatan', 'Klaim Asuransi Swasta'];
 const documents = [
   { name: 'Kartu Identitas (KTP & KK)', status: 'WAJIB', uploaded: true },
   { name: 'Kartu BPJS/Polis Asuransi', status: 'WAJIB', uploaded: true },
-  { name: 'Surat Rujukan Faskes Tingkat 1', status: 'WAJIB', uploaded: false },
-  { name: 'Resume Medis (Keterangan Dokter)', status: 'WAJIB', uploaded: false },
-  { name: 'Kuitansi Asli & Rincian Tagihan RS', status: 'WAJIB', uploaded: false },
-  { name: 'Salinan Hasil Pemeriksaan (Lab/Rontgen)', status: 'OPSIONAL', uploaded: false },
+  { name: 'Surat Rujukan Faskes Tingkat 1', status: 'WAJIB', uploaded: true, focus: true },
+  { name: 'Resume Medis Pasien', status: 'OPSIONAL', uploaded: false },
 ];
 
 function Toggle({ active, onChange }) {
@@ -173,6 +170,11 @@ export default function ProfilJadwal({ role }) {
         ))}
       </section>
 
+      <button className="claim-select animate-in">
+        <span>Tindakan: Persalinan / Melahirkan</span>
+        <ChevronDown size={16} />
+      </button>
+
       <section className="panel checklist-summary animate-in-2">
         <div className="checklist-summary__ring" style={{ '--progress': `${progress}%` }}>
           <span>{progress}%</span>
@@ -200,7 +202,7 @@ export default function ProfilJadwal({ role }) {
 
         <div className="document-list">
           {documents.map((doc) => (
-            <article key={doc.name} className="document-card">
+            <article key={doc.name} className={`document-card ${doc.focus ? 'document-card--focus' : ''}`}>
               <div className={`document-card__check ${doc.uploaded ? 'is-done' : ''}`}>
                 {doc.uploaded ? <Check size={14} /> : null}
               </div>
